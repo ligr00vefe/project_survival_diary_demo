@@ -271,7 +271,7 @@ Android 실행은 `android/` 스캐폴딩이 필요하다. 로컬 환경 이슈�
 
 ## 9. 이슈 트래커
 
-작업 단위는 GitHub 이슈로 분배되어 있다 (`ligr00vefe/project_survival_diary`, 29건).
+작업 단위는 GitHub 이슈로 분배되어 있다 (`ligr00vefe/project_survival_diary_demo`, 29건).
 라벨 체계: 우선순위 `P0`/`P1`/`P2` + 흐름 `flow:diary`/`flow:policy`/`flow:map`/`flow:housing`/`flow:community` + `common`.
 
 `P0`(#1–4)은 다른 모든 작업의 선행 조건이다. 기능 이슈에 착수하기 전 해당 흐름의 P0가 끝났는지 확인한다.
