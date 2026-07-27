@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../data/mock/mock_home.dart';
 import '../../data/models.dart';
 import '../../shared/widgets/app_card.dart';
+import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/empty_state_view.dart';
 
 /// 홈 우상단 종 아이콘 → 알림 목록.
+///
+/// **목록형 화면의 표준 예시다.** 새 목록 화면은 이 구조를 그대로 따른다.
+/// - `Scaffold` 대신 [AppScaffold]
+/// - 자체 스크롤 위젯을 쓰므로 `scrollable: false`, `padded: false`
+/// - 패딩은 직접 조합하지 말고 [AppSpacing.screenPadding]
+/// - 결과 0건이면 [EmptyStateView]
 class NotificationPage extends StatelessWidget {
   const NotificationPage({super.key});
 
@@ -15,16 +23,17 @@ class NotificationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     const List<AppNotification> items = MockHome.notifications;
 
-    return Scaffold(
-      backgroundColor: AppColors.scaffold,
-      appBar: AppBar(title: const Text('알림')),
+    return AppScaffold(
+      title: '알림',
+      scrollable: false,
+      padded: false,
       body: items.isEmpty
           ? const EmptyStateView(
               message: '도착한 알림이 없어요',
               icon: Icons.notifications_off_outlined,
             )
           : ListView.builder(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+              padding: AppSpacing.screenPadding,
               itemCount: items.length,
               itemBuilder: (BuildContext context, int index) {
                 return _NotificationTile(item: items[index]);
