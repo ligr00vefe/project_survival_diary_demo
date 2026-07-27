@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
-import '../../data/mock_data.dart';
+import '../../data/mock/mock_home.dart';
 import '../../data/models.dart';
 import '../../shared/widgets/section_header.dart';
 import 'widgets/budget_hero_card.dart';
@@ -18,7 +18,7 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const BudgetSummary budget = MockData.budget;
+    const BudgetSummary budget = MockHome.budget;
 
     return Scaffold(
       backgroundColor: AppColors.scaffold,
@@ -26,7 +26,7 @@ class HomePage extends StatelessWidget {
         centerTitle: false,
         titleSpacing: 20,
         title: const Text(
-          '안녕하세요, ${MockData.userName}님! 👋',
+          '안녕하세요, ${MockHome.userName}님! 👋',
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w700,
@@ -35,7 +35,7 @@ class HomePage extends StatelessWidget {
         ),
         actions: <Widget>[
           _NotificationButton(
-            unreadCount: MockData.notifications
+            unreadCount: MockHome.notifications
                 .where((AppNotification n) => n.isUnread)
                 .length,
             onTap: () =>
@@ -75,8 +75,8 @@ class HomePage extends StatelessWidget {
             ),
             const SizedBox(height: 18),
             const SavingTipCard(
-              title: MockData.savingTipTitle,
-              body: MockData.savingTipBody,
+              title: MockHome.savingTipTitle,
+              body: MockHome.savingTipBody,
             ),
             const SizedBox(height: 18),
             _QuickActionRow(

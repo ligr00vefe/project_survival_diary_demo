@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
-import '../../data/mock_data.dart';
+import '../../data/mock/mock_diary.dart';
 import '../../data/models.dart';
 import '../../shared/widgets/empty_state_view.dart';
 import 'widgets/detected_expense_card.dart';
@@ -13,7 +13,7 @@ class DetectedExpensePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const List<DetectedExpense> items = MockData.detectedExpenses;
+    const List<DetectedExpense> items = MockDiary.detectedExpenses;
 
     return Scaffold(
       backgroundColor: AppColors.scaffold,

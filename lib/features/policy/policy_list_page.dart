@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
-import '../../data/mock_data.dart';
+import '../../data/mock/mock_policy.dart';
 import '../../data/models.dart';
 import '../../shared/widgets/empty_state_view.dart';
 import '../../shared/widgets/option_picker_sheet.dart';
@@ -29,7 +29,7 @@ class _PolicyListPageState extends State<PolicyListPage> {
   /// 흐름도의 "관심 없음" 처리로 제외된 정책 id.
   final Set<String> _excludedIds = <String>{};
 
-  List<Policy> get _visiblePolicies => MockData.policies
+  List<Policy> get _visiblePolicies => MockPolicy.policies
       .where((Policy p) => !_excludedIds.contains(p.id))
       .toList();
 
@@ -69,19 +69,19 @@ class _PolicyListPageState extends State<PolicyListPage> {
             employment: _employment,
             onAgeTap: () => _pickFilter(
               title: '나이',
-              options: MockData.ageOptions,
+              options: MockPolicy.ageOptions,
               current: _age,
               onPicked: (String v) => _age = v,
             ),
             onRegionTap: () => _pickFilter(
               title: '지역',
-              options: MockData.regionOptions,
+              options: MockPolicy.regionOptions,
               current: _region,
               onPicked: (String v) => _region = v,
             ),
             onEmploymentTap: () => _pickFilter(
               title: '취업 상태',
-              options: MockData.employmentOptions,
+              options: MockPolicy.employmentOptions,
               current: _employment,
               onPicked: (String v) => _employment = v,
             ),
@@ -106,7 +106,7 @@ class _PolicyListPageState extends State<PolicyListPage> {
                           InkWell(
                             onTap: () => _pickFilter(
                               title: '정렬 기준',
-                              options: MockData.policySortOptions,
+                              options: MockPolicy.policySortOptions,
                               current: _sort,
                               onPicked: (String v) => _sort = v,
                             ),

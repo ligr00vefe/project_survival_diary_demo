@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
-import '../../data/mock_data.dart';
+import '../../data/mock/mock_community.dart';
 import '../../shared/widgets/pill_chip.dart';
 
 /// 커뮤니티 > 글쓰기.
@@ -91,7 +91,7 @@ class _PostWritePageState extends State<PostWritePage> {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: MockData.postCategories.map((String category) {
+              children: MockCommunity.postCategories.map((String category) {
                 return PillChip(
                   label: category,
                   selected: category == _category,

@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/formatters.dart';
-import '../../data/mock_data.dart';
+import '../../data/mock/mock_diary.dart';
+import '../../data/mock/mock_home.dart';
 import '../../data/models.dart';
 import '../../shared/widgets/app_card.dart';
 import '../../shared/widgets/empty_state_view.dart';
@@ -16,7 +17,7 @@ class DailySummaryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Expense> expenses = MockData.todayExpenses;
+    final List<Expense> expenses = MockDiary.todayExpenses;
     final int total =
         expenses.fold<int>(0, (int sum, Expense e) => sum + e.amount);
 
@@ -48,7 +49,7 @@ class DailySummaryPage extends StatelessWidget {
                     const Text('남은 금액', style: AppTextStyles.caption),
                     const SizedBox(height: 6),
                     Text(
-                      Formatters.won(MockData.budget.remaining),
+                      Formatters.won(MockHome.budget.remaining),
                       style: AppTextStyles.amount.copyWith(
                         color: AppColors.primary,
                       ),
