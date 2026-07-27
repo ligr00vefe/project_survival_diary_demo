@@ -1,51 +1,41 @@
 import 'package:flutter/material.dart';
 
-import '../../data/models.dart';
-import '../../features/community/post_detail_page.dart';
-import '../../features/community/post_write_page.dart';
-import '../../features/diary/budget_setting_page.dart';
-import '../../features/diary/detected_expense_page.dart';
-import '../../features/diary/expense_stats_page.dart';
-import '../../features/home/daily_summary_page.dart';
-import '../../features/home/notification_page.dart';
-import '../../features/map/housing_deal_page.dart';
-import '../../features/map/housing_region_page.dart';
-import '../../features/map/place_detail_page.dart';
-import '../../features/policy/policy_detail_page.dart';
+import '../../features/community/community_routes.dart';
+import '../../features/diary/diary_routes.dart';
+import '../../features/home/home_routes.dart';
+import '../../features/map/housing_routes.dart';
+import '../../features/map/map_routes.dart';
+import '../../features/policy/policy_routes.dart';
 import '../../features/root/root_shell.dart';
 import 'app_routes.dart';
 
-/// 이름 기반 라우팅 테이블.
-/// 인자가 필요한 화면은 `settings.arguments`로 모델 객체를 그대로 전달한다.
+/// 이름 기반 라우팅 진입점. **공통 파일 — 수정하려면 팀 합의 필요**
+///
+/// 각 기능의 화면 등록표는 `features/<기능>/<기능>_routes.dart` 에 있다.
+/// **화면을 추가할 때 이 파일을 고칠 일은 없다.** 자기 기능의 `*_routes.dart` 만 수정한다.
+/// 이 파일이 바뀌는 경우는 기능(담당 구역) 자체가 새로 생길 때뿐이다.
 class AppRouter {
   AppRouter._();
 
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
-    final Object? args = settings.arguments;
+    if (settings.name == AppRoutes.root) {
+      return _page(RootShell(key: RootShell.shellKey), settings);
+    }
 
-    return switch (settings.name) {
-      AppRoutes.root => _page(RootShell(key: RootShell.shellKey), settings),
-      AppRoutes.notification => _page(const NotificationPage(), settings),
-      AppRoutes.dailySummary => _page(const DailySummaryPage(), settings),
-      AppRoutes.budgetSetting => _page(const BudgetSettingPage(), settings),
-      AppRoutes.expenseStats => _page(const ExpenseStatsPage(), settings),
-      AppRoutes.detectedExpenses =>
-        _page(const DetectedExpensePage(), settings),
-      AppRoutes.policyDetail =>
-        _page(PolicyDetailPage(policy: args! as Policy), settings),
-      AppRoutes.placeDetail =>
-        _page(PlaceDetailPage(place: args! as SavingPlace), settings),
-      AppRoutes.housingRegion => _page(const HousingRegionPage(), settings),
-      AppRoutes.housingDeal =>
-        _page(HousingDealPage(region: args as String?), settings),
-      AppRoutes.postDetail =>
-        _page(PostDetailPage(post: args! as CommunityPost), settings),
-      AppRoutes.postWrite => _page(const PostWritePage(), settings),
-      _ => _page(const _UnknownRoutePage(), settings),
-    };
+    // 기능별 등록표를 차례로 조회한다. 자기 라우트가 아니면 null 을 돌려주므로
+    // 먼저 매칭되는 기능의 화면이 선택된다.
+    final Widget? child = HomeRoutes.resolve(settings) ??
+        DiaryRoutes.resolve(settings) ??
+        PolicyRoutes.resolve(settings) ??
+        MapRoutes.resolve(settings) ??
+        HousingRoutes.resolve(settings) ??
+        CommunityRoutes.resolve(settings);
+
+    return _page(child ?? const _UnknownRoutePage(), settings);
   }
 
-  static MaterialPageRoute<dynamic> _page(Widget child, RouteSettings settings) {
+  static MaterialPageRoute<dynamic> _page(
+      Widget child, RouteSettings settings) {
     return MaterialPageRoute<dynamic>(
       builder: (_) => child,
       settings: settings,
