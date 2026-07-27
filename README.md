@@ -105,12 +105,12 @@ lib/
 ├─ main.dart                     앱 진입점
 ├─ app.dart                      MaterialApp · 테마 · 라우터 연결
 ├─ core/
-│  ├─ theme/                     컬러 토큰 · 타이포 스케일 · ThemeData
-│  ├─ router/                    라우트 상수 · onGenerateRoute 테이블
+│  ├─ theme/                     컬러 · 타이포 · 여백/radius 토큰 · ThemeData
+│  ├─ router/                    라우트 상수 · 기능별 등록표를 순회하는 진입점
 │  └─ utils/formatters.dart      금액 · 날짜 포매터 (intl 미사용)
 ├─ data/
 │  ├─ models.dart                화면 공용 모델 + enum extension
-│  └─ mock_data.dart             더미 데이터 — API 연동 시 이 파일만 교체
+│  └─ mock/                      기능별 더미 데이터 (담당자별 1파일)
 ├─ shared/widgets/               전 기능 공용 위젯
 └─ features/
    ├─ root/                      하단 네비게이션 5탭 셸
@@ -123,6 +123,10 @@ lib/
 
 `features/<기능>/` 폴더가 담당자 분배 단위다. 외부 패키지 의존성은 0이며,
 차트와 지도까지 `CustomPainter` 로 직접 구현했다.
+
+동시 작업 시 충돌을 막기 위해 **더미 데이터(`data/mock/mock_<기능>.dart`)와
+화면 등록표(`features/<기능>/<기능>_routes.dart`)가 담당자별로 분리되어 있다.**
+파일 소유권과 디자인 토큰 사용법은 **[docs/OWNERSHIP.md](docs/OWNERSHIP.md)** 에 정리했다 — 합류 시 먼저 읽을 것.
 
 ### 하단 네비게이션 5탭
 
@@ -182,25 +186,32 @@ lib/
 | 지도 | `features/map/widgets/map_canvas.dart` (CustomPainter 목업) | 네이버/카카오/Google 지도 SDK |
 | 차트 | `trend_line_chart.dart`, `monthly_compare_chart.dart` (직접 구현) | 필요 시 `fl_chart` |
 | 마스코트 | `shared/widgets/pig_mascot.dart` (이모지) | `assets/images/` 디자인 에셋 |
-| 데이터 | `data/mock_data.dart` | API 연동 Repository |
+| 데이터 | `data/mock/mock_*.dart` | 기능별 API 연동 Repository |
 
 ---
 
 ## 작업 규칙
 
-전체 규칙과 디자인 토큰 표는 **[AGENTS.md](AGENTS.md)** 에 정리되어 있다.
-AI 코딩 도구(ChatGPT Codex, Claude Code)도 이 파일을 참조한다.
+- **[docs/OWNERSHIP.md](docs/OWNERSHIP.md)** — 파일 소유권 · 충돌 방지 · 디자인 토큰 사용법.
+  **팀에 합류했다면 이것부터 읽는다.**
+- **[docs/CONVENTIONS.md](docs/CONVENTIONS.md)** — 화면 작성 규약. 페이지 골격 · 네이밍 · 상태 처리 · 피드백.
+  **새 화면을 만들기 전에 읽는다.**
+- **[AGENTS.md](AGENTS.md)** — 전체 규칙과 구조 정본. AI 코딩 도구(ChatGPT Codex, Claude Code)도 이 파일을 참조한다.
 
 핵심만 요약하면:
 
 1. **색상은 `AppColors` 상수만.** 화면 파일에 `Color(0x...)` 금지.
    투명도는 `AppColors.primary.withValues(alpha: 0.14)` 로 파생.
 2. **텍스트는 `AppTextStyles`** + `.copyWith()`.
-3. **화면 추가** = `AppRoutes` 상수 등록 → `AppRouter` 연결 → 페이지 생성.
-4. **더미 데이터는 `MockData` 에만.**
-5. **외부 패키지 추가는 사전 합의.** 현재 의존성 0 유지 중.
-6. `lib/` 내부는 상대 경로 import. `package:` import 는 `test/` 에서만.
-7. 커밋 전 `flutter analyze` 무경고 + `flutter test` 통과.
+3. **여백 · radius 는 `AppSpacing` / `AppRadius`.** 화면 파일에 숫자 직접 입력 지양.
+4. **화면 골격은 `AppScaffold`.** `Scaffold` 직접 사용 지양 — 화면마다 여백이 달라진다.
+5. **화면 추가** = `AppRoutes` 의 자기 구역에 상수 등록 →
+   `features/<기능>/<기능>_routes.dart` 에 연결 → 페이지 생성. (`AppRouter` 는 건드리지 않는다)
+6. **더미 데이터는 `data/mock/mock_<기능>.dart` 에만.** 남의 mock 파일은 읽기만 한다.
+7. **공통 파일에 추가할 때는 파일 끝이 아니라 자기 담당 구역 주석 아래에.**
+8. **외부 패키지 추가는 사전 합의.** 현재 의존성 0 유지 중.
+9. `lib/` 내부는 상대 경로 import. `package:` import 는 `test/` 에서만.
+10. 커밋 전 `flutter analyze` 무경고 + `flutter test` 통과.
 
 > Flutter에는 CSS가 없다. `.css` 파일을 놓을 자리가 없고 스타일은 모두 Dart 코드다.
 > CSS 개념과의 대응 관계는 [AGENTS.md](AGENTS.md) 4-4절 참조.

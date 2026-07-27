@@ -3,6 +3,10 @@
 AI 코딩 도구(ChatGPT Codex, Claude Code 등)가 이 저장소에서 작업할 때 참조하는 정본 문서.
 사람이 읽는 개요는 `README.md`, 이 문서는 **작업 규칙과 구조**에 집중한다.
 
+팀원이 읽는 문서는 두 개로 나뉘어 있다.
+- `docs/OWNERSHIP.md` — **누가 어떤 파일을 건드리는지** (소유권·충돌 방지·디자인 토큰 목록)
+- `docs/CONVENTIONS.md` — **화면을 어떻게 짜는지** (페이지 골격·네이밍·4상태·피드백·향후 확장 자리)
+
 ---
 
 ## 1. 프로젝트 정의
@@ -26,8 +30,15 @@ AI 코딩 도구(ChatGPT Codex, Claude Code 등)가 이 저장소에서 작업�
 1. **색상은 `AppColors` 상수만 사용.** 화면 파일에 `Color(0x...)` 리터럴 금지.
    투명도가 필요하면 새 상수를 추가하지 말고 `AppColors.primary.withValues(alpha: 0.14)` 로 파생시킨다.
 2. **텍스트는 `AppTextStyles` 사용.** 변형은 `.copyWith()` 로만. 화면에서 `TextStyle(...)` 직접 생성 지양.
-3. **화면 추가 순서**: `AppRoutes` 에 상수 등록 → `AppRouter.onGenerateRoute` 에 연결 → 페이지 파일 생성.
-4. **데이터는 `MockData` 에만 둔다.** 화면 파일에 더미 상수를 새로 만들지 말 것.
+2-1. **여백·radius·높이는 `AppSpacing` / `AppRadius` / `AppSizes` 사용.** 화면 파일에 숫자 직접 입력 지양.
+   토큰에 없는 값이 꼭 필요하면 상수를 새로 만들지 말고 숫자를 쓰되 **예외 사유를 주석으로 남긴다.**
+2-2. **화면 골격은 `AppScaffold`.** `Scaffold` 를 직접 만들지 않는다.
+   화면 패딩·AppBar·스크롤·하단 버튼을 통일하기 위한 것이다. 사용법은 `docs/CONVENTIONS.md` 1절.
+3. **화면 추가 순서**: `AppRoutes` 의 **자기 담당 구역**에 상수 등록 →
+   `features/<기능>/<기능>_routes.dart` 의 `resolve()` 에 연결 → 페이지 파일 생성.
+   `AppRouter` 는 기능 자체가 새로 생길 때만 수정한다.
+4. **더미 데이터는 `data/mock/mock_<기능>.dart` 에만 둔다.** 화면 파일에 더미 상수를 새로 만들지 말 것.
+   다른 기능의 mock 파일은 **읽기만** 하고 수정하지 않는다.
 5. **외부 패키지 추가는 사전 합의 필요.** 현재 의존성 0을 유지 중이다.
 6. **import 규칙**: `lib/` 내부는 상대 경로. `package:project_survival_diary/...` 는 `test/` 에서만.
 7. **한국어**: UI 문자열·주석 모두 한국어. 코드 식별자는 영어.
@@ -45,20 +56,39 @@ lib/
 ├─ core/
 │  ├─ theme/app_colors.dart           컬러 토큰 (단일 소스)
 │  ├─ theme/app_text_styles.dart      타이포 스케일
+│  ├─ theme/app_spacing.dart          여백·radius·높이 토큰 (AppSpacing/AppRadius/AppSizes)
 │  ├─ theme/app_theme.dart            ThemeData (컴포넌트 기본값)
-│  ├─ router/app_routes.dart          라우트 이름 상수
-│  ├─ router/app_router.dart          onGenerateRoute 테이블
+│  ├─ router/app_routes.dart          라우트 이름 상수 (기능별 구역 주석)
+│  ├─ router/app_router.dart          기능별 등록표를 순회하는 진입점
 │  └─ utils/formatters.dart           금액·날짜 포매터 (intl 미사용)
 ├─ data/
 │  ├─ models.dart                     모델 + enum extension (label/icon/color)
-│  └─ mock_data.dart                  전 화면 더미 데이터
-├─ shared/widgets/                    기능 간 공용 위젯
+│  └─ mock/                           기능별 더미 데이터 (담당자별 1파일)
+│     ├─ mock_home.dart               담당: 홈
+│     ├─ mock_diary.dart              담당: 일기
+│     ├─ mock_policy.dart             담당: 정책
+│     ├─ mock_map.dart                담당: 지도
+│     ├─ mock_housing.dart            담당: 주거
+│     └─ mock_community.dart          담당: 커뮤니티
+├─ shared/widgets/                    기능 간 공용 위젯 (카탈로그는 docs/CONVENTIONS.md 7절)
+│  ├─ app_scaffold.dart              모든 화면의 골격 — Scaffold 대신 사용
+│  ├─ app_feedback.dart              AppSnackBar · ConfirmDialog
+│  └─ empty/loading/error_state_view 화면 4상태 뷰
 └─ features/<기능>/
    ├─ *_page.dart                     화면 1개 = 파일 1개
+   ├─ <기능>_routes.dart               해당 기능의 화면 등록표
    └─ widgets/                        해당 기능 전용 위젯
 ```
 
 `features/` 하위 폴더가 담당자 분배 단위다. 기능 간 위젯 공유가 필요하면 `shared/widgets/` 로 올린다.
+
+**동시 작업 시 충돌을 막기 위해 담당자별로 파일이 분리되어 있다.**
+`mock_<기능>.dart` 와 `<기능>_routes.dart` 는 해당 담당자만 수정한다.
+`app_routes.dart` 처럼 공유가 불가피한 파일은 구역 주석이 있으니 **자기 구역 안에** 추가한다
+(파일 맨 끝에 붙이면 전원이 같은 줄을 건드려 충돌한다). 자세한 내용은 `docs/OWNERSHIP.md`.
+
+주거(`housing_*`) 화면 파일은 `features/map/` 안에 있지만 담당자가 지도와 다르므로
+라우트 등록표(`housing_routes.dart`)와 더미 데이터(`mock_housing.dart`)는 분리되어 있다.
 
 ---
 
@@ -104,7 +134,7 @@ Icon(category.icon, color: category.color)   // label / icon / color 를 enum이
 
 | 위치 | 이유 |
 |---|---|
-| `mock_data.dart` 아바타·썸네일 색 | 테마가 아니라 **데이터**. 실서비스에선 이미지 URL로 교체 |
+| `data/mock/mock_community.dart` 아바타·썸네일 색 | 테마가 아니라 **데이터**. 실서비스에선 이미지 URL로 교체 |
 | `map_canvas.dart` 배경·블록·도로 | 지도 SDK 교체 시 파일 통째로 삭제될 목업 전용 |
 | `pig_mascot.dart`, `saving_tip_card.dart` 마스코트 배경 | 이미지 에셋 교체 예정 자리표시자 |
 
@@ -122,22 +152,51 @@ Icon(category.icon, color: category.color)   // label / icon / color 를 enum이
 | `amount` | 18 / w700 | 금액 강조 |
 | `button` | 15 / w700 (white) | 버튼 라벨 |
 
-### 4-3. 형태 규칙
+### 4-3. 형태 규칙 — `core/theme/app_spacing.dart`
 
-| 요소 | 값 |
-|---|---|
-| 화면 좌우 패딩 | `16` |
-| 카드 radius | `16` (`AppCard` 기본값) |
-| 버튼 · 입력필드 radius | `12` |
-| 칩 radius | `999` (완전 라운드) |
-| 예산 히어로 카드 radius | `18` |
-| 경고 배너 · 팁 카드 radius | `14` |
-| 카드 테두리 | `1px` `AppColors.border` |
-| 버튼 높이 | `52` (기본) / `44` (카드 내부) |
-| 하단 네비 높이 | `62` + SafeArea |
+문서로만 있던 규칙을 코드 상수로 옮겼다. 화면에서 숫자를 직접 쓰지 않는다.
+
+**여백 — `AppSpacing`** (짝수 2단위 스케일. 홀수는 쓰지 않는다)
+
+| 상수 | 값 | 용도 |
+|---|---|---|
+| `gap2` … `gap24` | 2·4·6·8·10·12·14·16·20·24 | 요소 사이 간격 |
+| `screenH` | `16` | 화면 좌우 패딩 |
+| `screenTop` | `16` | 화면 최상단 여백 |
+| `screenBottom` | `28` | 스크롤 화면 하단 여유 |
+| `cardPad` | `16` | 카드 안쪽 여백 (`AppCard` 기본값) |
+| `cardPadTight` | `14` | 좁은 카드·배너 |
+| `cardPadWide` | `18` | 히어로 카드 |
+
+**모서리 — `AppRadius`**
+
+| 상수 | 값 | 용도 |
+|---|---|---|
+| `small` | `8` | 작은 뱃지·썸네일 |
+| `icon` | `10` | 작은 아이콘 박스 |
+| `button` | `12` | 버튼 · 입력필드 · 카드 안쪽 패널 |
+| `banner` | `14` | 경고 배너 · 팁 카드 |
+| `card` | `16` | 카드 기본값 (`AppCard` 기본값) |
+| `hero` | `18` | 예산 히어로 카드 |
+| `sheet` | `20` | 바텀시트 상단 |
+| `chip` | `999` | 완전 라운드 (칩 · 진행바 · 아바타) |
+
+**높이 — `AppSizes`**
+
+| 상수 | 값 | 용도 |
+|---|---|---|
+| `buttonHeight` | `52` | 하단 주 버튼 |
+| `buttonHeightCompact` | `44` | 카드 내부 버튼 |
+| `bottomNavHeight` | `62` | 하단 네비 (+ SafeArea) |
+
+카드 테두리는 `1px` `AppColors.border` 로 고정이다.
 
 `app_theme.dart` 의 `ThemeData` 가 AppBar·FilledButton·InputDecoration·Divider·BottomNav 기본값을
 전역 지정하므로, 화면에서 같은 스타일을 다시 선언하지 않는다.
+
+**적용 현황**: 공통 계층(`shared/widgets/`, `app_theme.dart`)은 토큰 적용 완료.
+`features/` 화면 파일에는 아직 숫자 리터럴이 남아 있다 — 각 담당자가 자기 화면을 작업할 때
+점진적으로 토큰으로 바꾼다. **시각적 변화를 만들지 않는 1:1 치환만 한다.**
 
 ### 4-4. CSS 대응 관계 (웹 출신 기여자용)
 
@@ -145,7 +204,8 @@ Flutter에는 CSS가 없다. DOM·셀렉터·스타일시트가 존재하지 않
 
 | CSS | 이 프로젝트 |
 |---|---|
-| `:root` 커스텀 프로퍼티 | `AppColors` / `AppTextStyles` 상수 |
+| `:root` 커스텀 프로퍼티 | `AppColors` / `AppTextStyles` / `AppSpacing` / `AppRadius` 상수 |
+| 간격 유틸리티 클래스 (`.mt-4` 등) | `AppSpacing.gap*` + `SizedBox` / `EdgeInsets` |
 | reset + 컴포넌트 기본 스타일 | `AppTheme.light` (`ThemeData`) |
 | 재사용 클래스 | `shared/widgets/` 위젯 |
 | 캐스케이딩 / 상속 | `InheritedWidget` (`Theme.of(context)`) |
@@ -162,20 +222,30 @@ Flutter에는 CSS가 없다. DOM·셀렉터·스타일시트가 존재하지 않
 
 `app.dart` → `onGenerateRoute: AppRouter.onGenerateRoute`. 인자는 `settings.arguments` 로 모델을 그대로 전달한다.
 
-| 라우트 상수 | 화면 | 인자 |
-|---|---|---|
-| `root` (`/`) | `RootShell` (하단 네비 5탭) | — |
-| `notification` | 알림 목록 | — |
-| `dailySummary` | 오늘의 요약 상세 | — |
-| `budgetSetting` | 사용 가능 금액 설정 | — |
-| `expenseStats` | 지출 통계 | — |
-| `detectedExpenses` | 감지된 결제 전체 목록 | — |
-| `policyDetail` | 정책 상세 | `Policy` |
-| `placeDetail` | 장소 상세 | `SavingPlace` |
-| `housingRegion` | 지역 선택 | — |
-| `housingDeal` | 실거래 내역 | `String?` (지역명) |
-| `postDetail` | 게시글 상세 | `CommunityPost` |
-| `postWrite` | 글쓰기 | — |
+`AppRouter` 는 직접 화면을 만들지 않고 **기능별 등록표를 차례로 조회**한다.
+각 등록표의 `resolve(settings)` 는 자기 라우트면 위젯을, 아니면 `null` 을 반환한다.
+
+```
+AppRouter.onGenerateRoute
+  └─ HomeRoutes → DiaryRoutes → PolicyRoutes → MapRoutes → HousingRoutes → CommunityRoutes
+```
+
+덕분에 **화면을 추가할 때 `app_router.dart` 를 고칠 일이 없다.** 자기 기능의 등록표만 수정한다.
+
+| 라우트 상수 | 화면 | 인자 | 등록표 |
+|---|---|---|---|
+| `root` (`/`) | `RootShell` (하단 네비 5탭) | — | `app_router.dart` |
+| `notification` | 알림 목록 | — | `home_routes.dart` |
+| `dailySummary` | 오늘의 요약 상세 | — | `home_routes.dart` |
+| `budgetSetting` | 사용 가능 금액 설정 | — | `diary_routes.dart` |
+| `expenseStats` | 지출 통계 | — | `diary_routes.dart` |
+| `detectedExpenses` | 감지된 결제 전체 목록 | — | `diary_routes.dart` |
+| `policyDetail` | 정책 상세 | `Policy` | `policy_routes.dart` |
+| `placeDetail` | 장소 상세 | `SavingPlace` | `map_routes.dart` |
+| `housingRegion` | 지역 선택 | — | `housing_routes.dart` |
+| `housingDeal` | 실거래 내역 | `String?` (지역명) | `housing_routes.dart` |
+| `postDetail` | 게시글 상세 | `CommunityPost` | `community_routes.dart` |
+| `postWrite` | 글쓰기 | — | `community_routes.dart` |
 
 ### 하단 네비게이션
 
@@ -243,7 +313,7 @@ AI 추천 / 정책 자동 신청 / 길찾기 / 예약 / 결제
 | `features/map/widgets/map_canvas.dart` | 네이버/카카오/Google 지도 SDK |
 | `features/diary/widgets/trend_line_chart.dart`, `monthly_compare_chart.dart` | 필요 시 `fl_chart` |
 | `shared/widgets/pig_mascot.dart` | `assets/images/` 디자인 에셋 |
-| `data/mock_data.dart` | Repository 구현체 |
+| `data/mock/mock_*.dart` | 기능별 Repository 구현체 (파일 경계가 그대로 Repository 경계가 된다) |
 
 ---
 
