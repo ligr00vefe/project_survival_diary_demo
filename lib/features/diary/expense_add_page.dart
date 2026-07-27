@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
-import '../../data/mock_data.dart';
+import '../../data/mock/mock_diary.dart';
 import '../../data/models.dart';
 import '../root/root_shell.dart';
 import 'widgets/detected_expense_card.dart';
@@ -91,7 +91,7 @@ class _AutoRegisterTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const List<DetectedExpense> detected = MockData.detectedExpenses;
+    const List<DetectedExpense> detected = MockDiary.detectedExpenses;
     final DetectedExpense first = detected.first;
     final int restCount = detected.length - 1;
 

@@ -2,6 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../core/theme/app_colors.dart';
 
+// 모델 정의. **공통 파일 — 자기 담당 구역에만 추가**
+//
+// 모델을 추가할 때는 파일 맨 아래가 아니라 아래 담당 구역 안에 넣는다.
+// 구역을 지키면 서로 다른 줄이라 git 이 자동으로 합쳐준다.
+// 담당 구분은 `docs/OWNERSHIP.md` 참조.
+
+// ══ 공통 ═══════════════════ 여러 기능이 함께 쓴다. 변경 시 팀 합의 필요
+
 /// 지출 카테고리. 지출 등록 / 통계 화면이 공유한다.
 enum ExpenseCategory { food, cafe, transport, shopping, etc }
 
@@ -30,6 +38,8 @@ extension ExpenseCategoryX on ExpenseCategory {
         ExpenseCategory.etc => AppColors.categoryEtc,
       };
 }
+
+// ══ 홈 ═════════════════════ 담당: 홈
 
 /// 홈 대시보드 상단 예산 요약.
 class BudgetSummary {
@@ -67,6 +77,8 @@ class BudgetSummary {
 
   bool get isOverLimit => weeklySpent > weeklyLimit;
 }
+
+// ══ 절약 일기 ══════════════ 담당: 일기
 
 /// 알림에서 자동 감지된 결제 내역.
 class DetectedExpense {
@@ -132,6 +144,8 @@ class MonthlyCompare {
   final int current;
 }
 
+// ══ 청년 정책 ══════════════ 담당: 정책
+
 /// 청년 정책 카드.
 class Policy {
   const Policy({
@@ -162,6 +176,8 @@ class Policy {
   final String applyMethod;
   final List<String> documents;
 }
+
+// ══ 절약 지도 ══════════════ 담당: 지도
 
 /// 절약 지도 장소 유형.
 enum PlaceType { goodPrice, publicFacility, publicParking }
@@ -217,6 +233,8 @@ class SavingPlace {
   final double offsetY;
 }
 
+// ══ 주거 실거래 ════════════ 담당: 주거
+
 /// 부동산 실거래 내역 한 건.
 class HousingDeal {
   const HousingDeal({
@@ -241,6 +259,8 @@ class HousingDeal {
   final String floorLabel;
   final String dealType;
 }
+
+// ══ 커뮤니티 ═══════════════ 담당: 커뮤니티
 
 /// 커뮤니티 게시글.
 class CommunityPost {
@@ -272,6 +292,8 @@ class CommunityPost {
   final String category;
   final List<Color> thumbnailColors;
 }
+
+// ══ 알림 ══════════════════ 담당: 홈
 
 /// 알림 목록 항목.
 class AppNotification {

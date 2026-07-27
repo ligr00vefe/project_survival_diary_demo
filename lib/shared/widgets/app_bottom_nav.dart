@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_text_styles.dart';
 import '../../features/root/root_shell.dart';
 
 /// 하단 네비게이션 탭 정의. 인덱스는 [RootShell]의 페이지 순서와 1:1로 대응한다.
@@ -42,7 +44,7 @@ class AppBottomNav extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: SizedBox(
-          height: 62,
+          height: AppSizes.bottomNavHeight,
           child: Row(
             children: List<Widget>.generate(AppTab.values.length, (int index) {
               final AppTab tab = AppTab.values[index];
@@ -67,11 +69,11 @@ class AppBottomNav extends StatelessWidget {
                             ? AppColors.primary
                             : AppColors.textTertiary,
                       ),
+                      // 아이콘과 라벨 사이 광학적 여백. 스케일 밖 1회성 값.
                       const SizedBox(height: 3),
                       Text(
                         tab.label,
-                        style: TextStyle(
-                          fontSize: 11,
+                        style: AppTextStyles.captionTiny.copyWith(
                           fontWeight:
                               selected ? FontWeight.w700 : FontWeight.w500,
                           color: selected

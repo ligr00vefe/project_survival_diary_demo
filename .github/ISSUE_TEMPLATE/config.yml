@@ -1,0 +1,12 @@
+blank_issues_enabled: true
+
+# 이슈 생성 화면 하단에 문서 바로가기를 노출한다.
+# 이슈를 만들기 전에 규약을 한 번은 보게 하는 것이 목적이다.
+contact_links:
+  - name: 📁 파일 소유권 · 충돌 방지 (OWNERSHIP.md)
+    url: https://github.com/ligr00vefe/project_survival_diary_demo/blob/main/docs/OWNERSHIP.md
+    about: 내가 어떤 파일을 건드려도 되는지, 공통 파일은 어디에 추가하는지
+
+  - name: 📐 화면 작성 규약 (CONVENTIONS.md)
+    url: https://github.com/ligr00vefe/project_survival_diary_demo/blob/main/docs/CONVENTIONS.md
+    about: 페이지 골격(AppScaffold) · 네이밍 · 화면 4상태 · 피드백 · 공통 위젯 카탈로그

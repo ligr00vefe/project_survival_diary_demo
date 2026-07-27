@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_colors.dart';
-import '../../data/mock_data.dart';
+import '../../data/mock/mock_community.dart';
 import '../../data/models.dart';
 import '../../shared/widgets/empty_state_view.dart';
 import '../root/root_shell.dart';
@@ -20,7 +20,7 @@ class CommunityPage extends StatefulWidget {
 class _CommunityPageState extends State<CommunityPage>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController = TabController(
-    length: MockData.communityTabs.length,
+    length: MockCommunity.communityTabs.length,
     vsync: this,
   );
 
@@ -65,7 +65,7 @@ class _CommunityPageState extends State<CommunityPage>
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
-              tabs: MockData.communityTabs
+              tabs: MockCommunity.communityTabs
                   .map((String label) => Tab(text: label))
                   .toList(),
             ),
@@ -75,8 +75,8 @@ class _CommunityPageState extends State<CommunityPage>
       body: TabBarView(
         controller: _tabController,
         children: <Widget>[
-          const _PostList(posts: MockData.posts),
-          _PostList(posts: MockData.posts.reversed.toList()),
+          const _PostList(posts: MockCommunity.posts),
+          _PostList(posts: MockCommunity.posts.reversed.toList()),
           // 팔로우는 제외 기능이므로 빈 상태 화면으로 처리한다.
           const _PostList(posts: <CommunityPost>[]),
         ],

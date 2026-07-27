@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 
 /// 선택 가능한 알약형 칩. (지도 장소 유형, 커뮤니티 카테고리 등)
@@ -20,14 +21,15 @@ class PillChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: selected ? AppColors.primary : AppColors.surface,
-      borderRadius: BorderRadius.circular(999),
+      borderRadius: BorderRadius.circular(AppRadius.chip),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadius.chip),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.gap14, vertical: AppSpacing.gap8),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppRadius.chip),
             border: Border.all(
               color: selected ? AppColors.primary : AppColors.border,
             ),
@@ -64,17 +66,18 @@ class LabeledFilterChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(999),
+      borderRadius: BorderRadius.circular(AppRadius.chip),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Text(label, style: AppTextStyles.caption),
-          const SizedBox(width: 6),
+          const SizedBox(width: AppSpacing.gap6),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.gap12, vertical: AppSpacing.gap6),
             decoration: BoxDecoration(
               color: highlighted ? AppColors.primary : AppColors.surfaceAlt,
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadius.chip),
               border: Border.all(
                 color: highlighted ? AppColors.primary : AppColors.border,
               ),
@@ -109,10 +112,11 @@ class SortToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      // 세그먼트 토글 트랙의 광학적 여백. 스케일 밖 1회성 값.
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: AppColors.surfaceAlt,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadius.chip),
         border: Border.all(color: AppColors.border),
       ),
       child: Row(
@@ -123,10 +127,11 @@ class SortToggle extends StatelessWidget {
             onTap: () => onChanged(index),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 160),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.gap14, vertical: AppSpacing.gap6),
               decoration: BoxDecoration(
                 color: selected ? AppColors.primary : Colors.transparent,
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(AppRadius.chip),
               ),
               child: Text(
                 options[index],

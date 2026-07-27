@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_spacing.dart';
 
 /// 흰 배경 + 라운드 + 옅은 그림자를 가진 기본 카드.
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(16),
+    this.padding = const EdgeInsets.all(AppSpacing.cardPad),
     this.margin = EdgeInsets.zero,
     this.color = AppColors.surface,
     this.borderColor,
-    this.radius = 16,
+    this.radius = AppRadius.card,
     this.onTap,
   });
 

@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/formatters.dart';
-import '../../data/mock_data.dart';
+import '../../data/mock/mock_diary.dart';
+import '../../data/mock/mock_home.dart';
 import '../../shared/widgets/app_card.dart';
 import '../../shared/widgets/pill_chip.dart';
 
@@ -18,9 +19,9 @@ class BudgetSettingPage extends StatefulWidget {
 
 class _BudgetSettingPageState extends State<BudgetSettingPage> {
   late final TextEditingController _controller = TextEditingController(
-    text: Formatters.number(MockData.budget.dailyLimit),
+    text: Formatters.number(MockHome.budget.dailyLimit),
   );
-  int _selectedPreset = MockData.budget.dailyLimit;
+  int _selectedPreset = MockHome.budget.dailyLimit;
 
   @override
   void dispose() {
@@ -77,7 +78,7 @@ class _BudgetSettingPageState extends State<BudgetSettingPage> {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: MockData.presetLimits.map((int value) {
+              children: MockDiary.presetLimits.map((int value) {
                 return PillChip(
                   label: Formatters.won(value),
                   selected: value == _selectedPreset,

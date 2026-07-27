@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
-import '../../data/mock_data.dart';
+import '../../data/mock/mock_housing.dart';
+import '../../data/mock/mock_map.dart';
 import '../../data/models.dart';
 import '../../shared/widgets/empty_state_view.dart';
 import '../../shared/widgets/pill_chip.dart';
@@ -27,7 +28,7 @@ class _SavingMapPageState extends State<SavingMapPage> {
   SavingPlace? _selectedPlace;
 
   List<SavingPlace> get _filteredPlaces {
-    final List<SavingPlace> list = MockData.places
+    final List<SavingPlace> list = MockMap.places
         .where((SavingPlace p) => _typeFilter == null || p.type == _typeFilter)
         .toList();
 
@@ -93,7 +94,7 @@ class _SavingMapPageState extends State<SavingMapPage> {
                         bottom: 16,
                         child: _selectedPlace == null
                             ? HousingPreviewCard(
-                                deal: MockData.featuredDeal,
+                                deal: MockHousing.featuredDeal,
                                 onDetailTap: () => Navigator.of(context)
                                     .pushNamed(AppRoutes.housingRegion),
                               )
@@ -101,8 +102,8 @@ class _SavingMapPageState extends State<SavingMapPage> {
                                 place: _selectedPlace!,
                                 onClose: () =>
                                     setState(() => _selectedPlace = null),
-                                onDetailTap: () => Navigator.of(context)
-                                    .pushNamed(
+                                onDetailTap: () =>
+                                    Navigator.of(context).pushNamed(
                                   AppRoutes.placeDetail,
                                   arguments: _selectedPlace,
                                 ),
@@ -184,7 +185,7 @@ class _SortBar extends StatelessWidget {
       child: Row(
         children: <Widget>[
           SortToggle(
-            options: MockData.placeSortOptions,
+            options: MockMap.placeSortOptions,
             selectedIndex: sortIndex,
             onChanged: onSortChanged,
           ),

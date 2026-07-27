@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
-import '../../data/mock_data.dart';
+import '../../data/mock/mock_housing.dart';
 
 /// 절약 지도 > 주거지 선택 → 지역 선택.
 /// 흐름도 [4. 주거 실거래 흐름]의 "지역 선택" 단계.
@@ -41,7 +41,7 @@ class _HousingRegionPageState extends State<HousingRegionPage> {
             _RegionDropdown(
               hint: '시 / 도 선택',
               value: _sido,
-              options: MockData.sidoOptions,
+              options: MockHousing.sidoOptions,
               onChanged: (String? value) => setState(() {
                 _sido = value;
                 _sigungu = null;
@@ -52,7 +52,7 @@ class _HousingRegionPageState extends State<HousingRegionPage> {
             _RegionDropdown(
               hint: '시 / 군 / 구 선택',
               value: _sigungu,
-              options: MockData.sigunguOptions,
+              options: MockHousing.sigunguOptions,
               enabled: _sido != null,
               onChanged: (String? value) => setState(() {
                 _sigungu = value;
@@ -63,7 +63,7 @@ class _HousingRegionPageState extends State<HousingRegionPage> {
             _RegionDropdown(
               hint: '읍 / 면 / 동 선택',
               value: _dong,
-              options: MockData.dongOptions,
+              options: MockHousing.dongOptions,
               enabled: _sigungu != null,
               onChanged: (String? value) => setState(() => _dong = value),
             ),

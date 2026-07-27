@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/formatters.dart';
-import '../../data/mock_data.dart';
+import '../../data/mock/mock_diary.dart';
 import '../../shared/widgets/app_bottom_nav.dart';
 import '../../shared/widgets/app_card.dart';
 import 'widgets/category_breakdown_list.dart';
@@ -45,11 +45,11 @@ class _ExpenseStatsPageState extends State<ExpenseStatsPage> {
           const SizedBox(height: 14),
           const _MonthlyTotalCard(),
           const SizedBox(height: 20),
-          const CategoryBreakdownList(stats: MockData.categoryStats),
+          const CategoryBreakdownList(stats: MockDiary.categoryStats),
           const SizedBox(height: 4),
           AppCard(
             child: MonthlyCompareChart(
-              items: MockData.monthlyCompare,
+              items: MockDiary.monthlyCompare,
               previousLabel: '${previousMonth.month}월',
               currentLabel: '${_month.month}월',
             ),
@@ -121,7 +121,7 @@ class _MonthlyTotalCard extends StatelessWidget {
                 const Text('이번 달 총 지출', style: AppTextStyles.caption),
                 const SizedBox(height: 6),
                 Text(
-                  Formatters.won(MockData.monthlyTotal),
+                  Formatters.won(MockDiary.monthlyTotal),
                   style: AppTextStyles.title,
                 ),
                 const SizedBox(height: 8),
@@ -130,7 +130,7 @@ class _MonthlyTotalCard extends StatelessWidget {
                     const Text('지난 달 대비', style: AppTextStyles.captionTiny),
                     const SizedBox(width: 4),
                     Text(
-                      '▲ ${MockData.monthlyDiffPercent}%',
+                      '▲ ${MockDiary.monthlyDiffPercent}%',
                       style: AppTextStyles.captionTiny.copyWith(
                         fontWeight: FontWeight.w700,
                         color: AppColors.danger,
@@ -145,7 +145,7 @@ class _MonthlyTotalCard extends StatelessWidget {
             flex: 4,
             child: SizedBox(
               height: 62,
-              child: TrendLineChart(values: MockData.monthlyTrend),
+              child: TrendLineChart(values: MockDiary.monthlyTrend),
             ),
           ),
         ],
